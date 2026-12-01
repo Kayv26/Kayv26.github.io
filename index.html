@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karanveer Singh · Data Analyst</title>
+<meta name="description" content="Data analyst at IIT Roorkee: A/B testing, funnel and drop-off analysis, retention, SQL, Python and Power BI projects.">
+<meta property="og:title" content="Karanveer Singh · Data Analyst">
+<meta property="og:description" content="A/B testing, funnel analysis, retention and forecasting projects with code and write-ups.">
+<meta property="og:type" content="website">
+<!-- GTM:HEAD -->
+<style>
+  :root { --bg:#fbfaf7; --surface:#ffffff; --ink:#15171a; --ink2:#4b5058; --muted:#7b8089; --line:#e6e3dc;
+          --accent:#1f6f5c; --accent-soft:#e3f1ec; --chip:#f1efe9; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#111315; --surface:#181b1e; --ink:#eceae5; --ink2:#b9bcc2; --muted:#8a8f97; --line:#2a2e33;
+            --accent:#5fc2a3; --accent-soft:#1d332c; --chip:#23272b; }
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; }
+  a { color:var(--accent); }
+  .wrap { max-width:960px; margin:0 auto; padding:0 20px; }
+  nav { position:sticky; top:0; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(8px);
+        border-bottom:1px solid var(--line); z-index:5; }
+  nav .wrap { display:flex; align-items:center; justify-content:space-between; height:56px; }
+  nav .brand { font-weight:700; color:var(--ink); text-decoration:none; }
+  nav .links a { color:var(--ink2); text-decoration:none; margin-left:18px; font-size:14px; }
+  nav .links a:hover { color:var(--ink); }
+  header.hero { padding:72px 0 48px; }
+  .eyebrow { color:var(--accent); font-weight:600; font-size:13px; letter-spacing:.08em; text-transform:uppercase; }
+  h1 { font-size:clamp(32px, 5vw, 46px); line-height:1.12; margin:10px 0 16px; letter-spacing:-.02em; }
+  .lead { font-size:18px; color:var(--ink2); max-width:640px; }
+  .cta { display:flex; gap:12px; flex-wrap:wrap; margin-top:26px; }
+  .btn { display:inline-block; padding:10px 18px; border-radius:8px; font-weight:600; font-size:15px; text-decoration:none; border:1px solid var(--line); color:var(--ink); background:var(--surface); }
+  .btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:14px; margin-top:44px; }
+  .stat { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:16px; }
+  .stat b { display:block; font-size:26px; letter-spacing:-.01em; }
+  .stat span { color:var(--muted); font-size:13px; }
+  section { padding:44px 0; border-top:1px solid var(--line); }
+  h2 { font-size:26px; margin:0 0 6px; letter-spacing:-.01em; }
+  .sec-sub { color:var(--ink2); margin:0 0 22px; }
+  .filters { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px; }
+  .filters button { font:inherit; font-size:14px; padding:6px 14px; border-radius:999px; border:1px solid var(--line); background:var(--surface); color:var(--ink2); cursor:pointer; }
+  .filters button[aria-pressed="true"] { background:var(--accent-soft); border-color:var(--accent); color:var(--ink); font-weight:600; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:16px; }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px; display:flex; flex-direction:column; }
+  .card[hidden] { display:none; }
+  .card h3 { font-size:18px; margin:0 0 6px; line-height:1.3; }
+  .card .result { font-size:15px; color:var(--ink2); margin:0 0 12px; flex:1; }
+  .card .result b { color:var(--ink); }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px; }
+  .chip { font-size:12px; background:var(--chip); color:var(--ink2); padding:2px 9px; border-radius:999px; }
+  .card .actions a { font-size:14px; font-weight:600; margin-right:14px; text-decoration:none; }
+  .about p { color:var(--ink2); max-width:700px; }
+  .skills { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:14px; margin-top:20px; }
+  .skills div { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:14px 16px; font-size:14px; color:var(--ink2); }
+  .skills b { display:block; color:var(--ink); margin-bottom:4px; font-size:15px; }
+  .contact .btn { margin-right:8px; margin-bottom:8px; }
+  footer { padding:28px 0 40px; color:var(--muted); font-size:13px; border-top:1px solid var(--line); }
+  @media (max-width:560px) { nav .links a:not(.keep) { display:none; } header.hero { padding:48px 0 32px; } }
+</style>
+</head>
+<body>
+<!-- GTM:BODY -->
+<nav><div class="wrap">
+  <a class="brand" href="#top">Karanveer Singh</a>
+  <div class="links">
+    <a href="#projects">Projects</a><a href="#about">About</a>
+    <a class="keep" href="#contact">Contact</a>
+  </div>
+</div></nav>
+
+<main id="top">
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">Data analyst · IIT Roorkee</div>
+  <h1>I turn product data into clear answers: where users drop off, why, and what to change.</h1>
+  <p class="lead">A/B testing, funnel and drop-off analysis, retention and forecasting, built in SQL, Python and Power BI.
+    Every project ends in a plain-English recommendation.</p>
+  <div class="cta">
+    <a class="btn primary" href="#projects">See projects</a>
+    <a class="btn" href="Karanveer_Singh_Resume.pdf" data-track="resume_download" download>Download resume (PDF)</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>90,189</b><span>users in the A/B test I analysed</span></div>
+    <div class="stat"><b>1.25M</b><span>sessions in the funnel root-cause analysis</span></div>
+    <div class="stat"><b>~98K</b><span>orders in the e-commerce retention study</span></div>
+    <div class="stat"><b>15 / 15</b><span>planted causes found by my drop explainer</span></div>
+  </div>
+</div></header>
+
+<section id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <p class="sec-sub">Each repository has the code, tests and a written report.</p>
+  <div class="filters" role="group" aria-label="Filter projects">
+    <button type="button" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" data-filter="experimentation" aria-pressed="false">A/B testing</button>
+    <button type="button" data-filter="funnel" aria-pressed="false">Funnels &amp; retention</button>
+    <button type="button" data-filter="ml" aria-pressed="false">Machine learning</button>
+    <button type="button" data-filter="bi" aria-pressed="false">Dashboards</button>
+  </div>
+  <div class="grid">
+
+    <article class="card" data-tags="experimentation">
+      <h3>A/B test readout: should a mobile game move its progress gate?</h3>
+      <p class="result">A randomised test on 90K players. The change cut 7-day retention by <b>0.82 pp</b> (p = 0.0016),
+        so the call was <b>don't ship</b>. I diagnosed a sample-ratio mismatch and stress-tested the decision.</p>
+      <div class="chips"><span class="chip">Python</span><span class="chip">SciPy</span><span class="chip">Bayesian</span><span class="chip">Bootstrap</span></div>
+      <div class="actions">
+        <a href="https://github.com/Kayv26/cookie-cats-ab-test" data-track="project_click" data-project="cookie-cats-ab-test" data-link-type="github">Code &amp; report →</a>
+        <a href="https://github.com/Kayv26/cookie-cats-ab-test/blob/main/MEMO.md" data-track="project_click" data-project="cookie-cats-ab-test" data-link-type="memo">Decision memo →</a>
+      </div>
+    </article>
+
+    <article class="card" data-tags="funnel">
+      <h3>"Orders fell 12% week over week. Why?" Funnel root-cause analysis</h3>
+      <p class="result">A metric tree over 1.25M simulated app sessions traced <b>75% of the drop</b> to payment failures on
+        one app version (≈ ₹26 lakh GMV a week), and separated out a traffic dip and a weather decoy.</p>
+      <div class="chips"><span class="chip">SQL</span><span class="chip">DuckDB</span><span class="chip">Funnels</span><span class="chip">Python</span></div>
+      <div class="actions">
+        <a href="https://github.com/Kayv26/metric-drop-rca" data-track="project_click" data-project="metric-drop-rca" data-link-type="github">Code &amp; report →</a>
+        <a href="https://github.com/Kayv26/metric-drop-rca/blob/main/INCIDENT_REPORT.md" data-track="project_click" data-project="metric-drop-rca" data-link-type="memo">Incident report →</a>
+      </div>
+    </article>
+
+    <article class="card" data-tags="funnel bi">
+      <h3>E-commerce retention, delivery &amp; customer segmentation</h3>
+      <p class="result">~98K orders analysed with SQL cohorts and RFM segmentation. Late deliveries are <b>6.8% of orders but
+        33% of 1–2★ reviews</b>. Comes with a live, no-login Power BI dashboard.</p>
+      <div class="chips"><span class="chip">SQL</span><span class="chip">Power BI</span><span class="chip">Cohorts</span><span class="chip">RFM</span></div>
+      <div class="actions">
+        <a href="https://github.com/Kayv26/olist-analytics" data-track="project_click" data-project="olist-analytics" data-link-type="github">Code &amp; report →</a>
+        <a href="https://app.powerbi.com/view?r=eyJrIjoiNmY5YjExNzEtMTQ2Zi00ZjQ2LTgyZGYtOGRmNDMzNWE1OTg4IiwidCI6IjM4ZjYyOTI2LTc1NTktNGFlZi04NGFlLWNiNWUxNzI0MDZmYiJ9" data-track="project_click" data-project="olist-analytics" data-link-type="dashboard">Live dashboard →</a>
+      </div>
+    </article>
+
+    <article class="card" data-tags="ml">
+      <h3>Churn prediction with a cost-based targeting rule</h3>
+      <p class="result">Choosing whom to target by expected dollar value instead of a 0.5 cut-off raised campaign savings by
+        <b>19.5%</b>. The model is calibrated, and SHAP explains each prediction.</p>
+      <div class="chips"><span class="chip">XGBoost</span><span class="chip">scikit-learn</span><span class="chip">SHAP</span></div>
+      <div class="actions">
+        <a href="https://github.com/Kayv26/churn-cost-model" data-track="project_click" data-project="churn-cost-model" data-link-type="github">Code &amp; report →</a>
+      </div>
+    </article>
+
+    <article class="card" data-tags="ml">
+      <h3>EV charging demand forecasting &amp; dynamic pricing</h3>
+      <p class="result">A Random Forest demand forecast plus a utilisation-based tariff that beats fixed pricing on revenue and
+        moves charging off-peak. Verified by the Society of Business, IIT Roorkee.</p>
+      <div class="chips"><span class="chip">Random Forest</span><span class="chip">SQL</span><span class="chip">Excel</span></div>
+      <div class="actions">
+        <a href="https://github.com/Kayv26/EV-project" data-track="project_click" data-project="ev-pricing" data-link-type="github">Code →</a>
+      </div>
+    </article>
+
+  </div>
+</div></section>
+
+<section id="about" class="about"><div class="wrap">
+  <h2>About</h2>
+  <p>I'm a third-year student at IIT Roorkee who moved from architecture into data analytics. In design, the useful question is
+    how people actually move through a space; in analytics, it's how they move through a product. I like work that ends
+    in a decision: check the data can be trusted, find the real cause, and explain it plainly to whoever has to act on it.</p>
+  <div class="skills">
+    <div><b>Analysis</b>A/B testing, funnels &amp; drop-off, cohorts &amp; retention, segmentation, root-cause analysis</div>
+    <div><b>Tools</b>SQL, Python (pandas, SciPy, scikit-learn), Excel, Power BI, Tableau</div>
+    <div><b>Web analytics</b>GA4 and Google Tag Manager on this site: custom events, triggers and variables</div>
+  </div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+  <h2>Contact</h2>
+  <p class="sec-sub">I'm looking for analytics internships (remote or on-site). The fastest way to reach me is email.</p>
+  <a class="btn primary" href="mailto:karanveer_s@ar.iitr.ac.in" data-track="contact_click" data-method="email">Email me</a>
+  <a class="btn" href="https://www.linkedin.com/in/karanveer-singh-63602b382/" data-track="contact_click" data-method="linkedin">LinkedIn</a>
+  <a class="btn" href="https://github.com/Kayv26" data-track="contact_click" data-method="github">GitHub</a>
+</div></section>
+</main>
+
+<footer><div class="wrap">© Karanveer Singh · This site uses Google Analytics to count visits and clicks.</div></footer>
+
+<script>
+  // Project filter. Each use pushes a custom event to the dataLayer, which Google Tag Manager picks up.
+  window.dataLayer = window.dataLayer || [];
+  const buttons = document.querySelectorAll('.filters button');
+  const cards = document.querySelectorAll('.card');
+  buttons.forEach(b => b.addEventListener('click', () => {
+    const f = b.dataset.filter;
+    buttons.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    let shown = 0;
+    cards.forEach(c => {
+      const show = f === 'all' || c.dataset.tags.split(' ').includes(f);
+      c.hidden = !show; if (show) shown++;
+    });
+    window.dataLayer.push({ event: 'project_filter', filter_name: f, results_shown: shown });
+  }));
+</script>
+</body>
+</html>
