@@ -16,56 +16,147 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-KHSZX7PT');</script>
 <!-- End Google Tag Manager -->
 <style>
-  :root { --bg:#fbfaf7; --surface:#ffffff; --ink:#15171a; --ink2:#4b5058; --muted:#7b8089; --line:#e6e3dc;
-          --accent:#1f6f5c; --accent-soft:#e3f1ec; --chip:#f1efe9; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg:#111315; --surface:#181b1e; --ink:#eceae5; --ink2:#b9bcc2; --muted:#8a8f97; --line:#2a2e33;
-            --accent:#5fc2a3; --accent-soft:#1d332c; --chip:#23272b; }
+  /* Aurora theme: deep night background, violet -> cyan -> amber accents. Light mode is its own palette, not an inversion. */
+  :root {
+    --bg:#070914; --bg2:#0d1124; --surface:rgba(255,255,255,.045); --surface-solid:#11152b; --ink:#eef0fb; --ink2:#b4b9d6;
+    --muted:#7d84a8; --line:rgba(255,255,255,.09);
+    --violet:#8b5cf6; --cyan:#22d3ee; --amber:#fbbf24; --pink:#f472b6; --teal:#2dd4bf; --blue:#60a5fa;
+    --accent:#a78bfa; --grad:linear-gradient(120deg,#8b5cf6 0%,#22d3ee 55%,#fbbf24 100%);
+    --glow1:rgba(139,92,246,.40); --glow2:rgba(34,211,238,.26); --glow3:rgba(251,191,36,.16);
+    --node:180,190,255; --shadow:0 10px 40px rgba(0,0,0,.35);
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg:#f6f5ff; --bg2:#eef3ff; --surface:rgba(255,255,255,.72); --surface-solid:#ffffff; --ink:#12142b; --ink2:#454a6b;
+      --muted:#6b7093; --line:rgba(30,30,80,.10);
+      --violet:#7c3aed; --cyan:#0891b2; --amber:#d97706; --pink:#db2777; --teal:#0d9488; --blue:#2563eb;
+      --accent:#6d28d9; --grad:linear-gradient(120deg,#7c3aed 0%,#0891b2 55%,#d97706 100%);
+      --glow1:rgba(124,58,237,.18); --glow2:rgba(8,145,178,.14); --glow3:rgba(217,119,6,.10);
+      --node:90,80,180; --shadow:0 10px 30px rgba(40,30,120,.10);
+      color-scheme: light;
+    }
   }
   * { box-sizing:border-box; }
   html { scroll-behavior:smooth; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; }
+  body { margin:0; background:radial-gradient(1200px 800px at 80% -10%, var(--bg2), var(--bg) 60%) fixed, var(--bg);
+         color:var(--ink); font:16px/1.6 "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; overflow-x:hidden; }
   a { color:var(--accent); }
-  .wrap { max-width:960px; margin:0 auto; padding:0 20px; }
-  nav { position:sticky; top:0; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(8px);
-        border-bottom:1px solid var(--line); z-index:5; }
-  nav .wrap { display:flex; align-items:center; justify-content:space-between; height:56px; }
-  nav .brand { font-weight:700; color:var(--ink); text-decoration:none; }
-  nav .links a { color:var(--ink2); text-decoration:none; margin-left:18px; font-size:14px; }
-  nav .links a:hover { color:var(--ink); }
-  header.hero { padding:72px 0 48px; }
-  .eyebrow { color:var(--accent); font-weight:600; font-size:13px; letter-spacing:.08em; text-transform:uppercase; }
-  h1 { font-size:clamp(32px, 5vw, 46px); line-height:1.12; margin:10px 0 16px; letter-spacing:-.02em; }
-  .lead { font-size:18px; color:var(--ink2); max-width:640px; }
-  .cta { display:flex; gap:12px; flex-wrap:wrap; margin-top:26px; }
-  .btn { display:inline-block; padding:10px 18px; border-radius:8px; font-weight:600; font-size:15px; text-decoration:none; border:1px solid var(--line); color:var(--ink); background:var(--surface); }
-  .btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
-  .stats { display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:14px; margin-top:44px; }
-  .stat { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:16px; }
-  .stat b { display:block; font-size:26px; letter-spacing:-.01em; }
+  ::selection { background:var(--violet); color:#fff; }
+
+  /* ---------- background motion ---------- */
+  #bg-net { position:fixed; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none; }
+  .aurora { position:fixed; inset:-20vmax; z-index:-2; pointer-events:none; filter:blur(60px); }
+  .aurora span { position:absolute; width:55vmax; height:55vmax; border-radius:50%; mix-blend-mode:screen; opacity:.9; }
+  .aurora span:nth-child(1) { background:radial-gradient(circle, var(--glow1), transparent 65%); top:5%;  left:0%;  animation:drift1 26s ease-in-out infinite alternate; }
+  .aurora span:nth-child(2) { background:radial-gradient(circle, var(--glow2), transparent 65%); top:30%; right:0%; animation:drift2 32s ease-in-out infinite alternate; }
+  .aurora span:nth-child(3) { background:radial-gradient(circle, var(--glow3), transparent 65%); bottom:0%; left:30%; animation:drift3 38s ease-in-out infinite alternate; }
+  @media (prefers-color-scheme: light) { .aurora span { mix-blend-mode:multiply; } }
+  @keyframes drift1 { to { transform:translate(18vmax, 12vmax) scale(1.15); } }
+  @keyframes drift2 { to { transform:translate(-20vmax, -8vmax) scale(.9); } }
+  @keyframes drift3 { to { transform:translate(-10vmax, -18vmax) scale(1.2); } }
+
+  .wrap { max-width:1040px; margin:0 auto; padding:0 22px; }
+
+  /* ---------- nav ---------- */
+  nav { position:sticky; top:0; z-index:10; background:color-mix(in srgb, var(--bg) 62%, transparent);
+        backdrop-filter:blur(14px) saturate(140%); -webkit-backdrop-filter:blur(14px) saturate(140%); border-bottom:1px solid var(--line); }
+  nav .wrap { display:flex; align-items:center; justify-content:space-between; height:60px; }
+  nav .brand { font-weight:800; color:var(--ink); text-decoration:none; letter-spacing:-.01em; display:flex; align-items:center; gap:10px; }
+  nav .brand i { width:26px; height:26px; border-radius:8px; background:var(--grad); display:inline-grid; place-items:center;
+                 font-style:normal; font-size:13px; color:#fff; box-shadow:0 0 18px var(--glow1); }
+  nav .links a { color:var(--ink2); text-decoration:none; margin-left:22px; font-size:14px; position:relative; }
+  nav .links a::after { content:""; position:absolute; left:0; right:0; bottom:-4px; height:2px; background:var(--grad);
+                        transform:scaleX(0); transform-origin:left; transition:transform .25s; border-radius:2px; }
+  nav .links a:hover { color:var(--ink); } nav .links a:hover::after { transform:scaleX(1); }
+
+  /* ---------- hero ---------- */
+  header.hero { padding:96px 0 64px; position:relative; }
+  .eyebrow { display:inline-flex; align-items:center; gap:10px; color:var(--ink2); font-weight:600; font-size:13px; letter-spacing:.08em;
+             text-transform:uppercase; padding:6px 14px; border:1px solid var(--line); border-radius:999px; background:var(--surface);
+             backdrop-filter:blur(8px); }
+  .eyebrow .dot { width:8px; height:8px; border-radius:50%; background:var(--teal); box-shadow:0 0 0 0 var(--teal); animation:pulse 2.4s infinite; }
+  @keyframes pulse { 0% { box-shadow:0 0 0 0 color-mix(in srgb, var(--teal) 60%, transparent); } 70% { box-shadow:0 0 0 10px transparent; } 100% { box-shadow:0 0 0 0 transparent; } }
+  h1 { font-size:clamp(34px, 5.6vw, 58px); line-height:1.07; margin:22px 0 20px; letter-spacing:-.035em; font-weight:800; max-width:900px; }
+  .grad { background:var(--grad); background-size:200% auto; -webkit-background-clip:text; background-clip:text; color:transparent;
+          animation:shine 8s linear infinite; }
+  @keyframes shine { to { background-position:200% center; } }
+  .lead { font-size:19px; color:var(--ink2); max-width:680px; }
+  .cta { display:flex; gap:12px; flex-wrap:wrap; margin-top:30px; }
+  .btn { display:inline-flex; align-items:center; gap:8px; padding:12px 20px; border-radius:12px; font-weight:650; font-size:15px; text-decoration:none;
+         border:1px solid var(--line); color:var(--ink); background:var(--surface); backdrop-filter:blur(8px);
+         transition:transform .2s, box-shadow .2s, border-color .2s; }
+  .btn:hover { transform:translateY(-2px); border-color:color-mix(in srgb, var(--accent) 50%, var(--line)); }
+  .btn.primary { background:var(--grad); background-size:150% auto; border-color:transparent; color:#fff; box-shadow:0 8px 30px var(--glow1); }
+  .btn.primary:hover { background-position:right center; box-shadow:0 12px 40px var(--glow1); }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:14px; margin-top:56px; }
+  .stat { position:relative; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:18px 18px 16px;
+          backdrop-filter:blur(10px); overflow:hidden; }
+  .stat::before { content:""; position:absolute; left:0; top:0; right:0; height:2px; background:var(--grad); opacity:.9; }
+  .stat b { display:block; font-size:30px; letter-spacing:-.02em; font-weight:800; }
   .stat span { color:var(--muted); font-size:13px; }
-  section { padding:44px 0; border-top:1px solid var(--line); }
-  h2 { font-size:26px; margin:0 0 6px; letter-spacing:-.01em; }
-  .sec-sub { color:var(--ink2); margin:0 0 22px; }
-  .filters { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px; }
-  .filters button { font:inherit; font-size:14px; padding:6px 14px; border-radius:999px; border:1px solid var(--line); background:var(--surface); color:var(--ink2); cursor:pointer; }
-  .filters button[aria-pressed="true"] { background:var(--accent-soft); border-color:var(--accent); color:var(--ink); font-weight:600; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:16px; }
-  .card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px; display:flex; flex-direction:column; }
+
+  /* ---------- sections ---------- */
+  section { padding:72px 0; }
+  .kicker { color:var(--accent); font-weight:700; font-size:13px; letter-spacing:.1em; text-transform:uppercase; margin:0 0 8px; }
+  h2 { font-size:clamp(26px, 3.4vw, 36px); margin:0 0 8px; letter-spacing:-.025em; font-weight:800; }
+  .sec-sub { color:var(--ink2); margin:0 0 26px; }
+  .filters { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:26px; }
+  .filters button { font:inherit; font-size:14px; padding:7px 15px; border-radius:999px; border:1px solid var(--line); background:var(--surface);
+                    color:var(--ink2); cursor:pointer; backdrop-filter:blur(8px); transition:all .2s; }
+  .filters button:hover { color:var(--ink); border-color:color-mix(in srgb, var(--accent) 45%, var(--line)); }
+  .filters button[aria-pressed="true"] { background:var(--grad); border-color:transparent; color:#fff; font-weight:650; box-shadow:0 6px 22px var(--glow1); }
+
+  /* ---------- project cards ---------- */
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:18px; }
+  .card { --c:var(--violet); position:relative; background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:24px 22px 20px;
+          display:flex; flex-direction:column; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+          transition:transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s, border-color .3s; overflow:hidden; }
+  .card::after { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:0; transition:opacity .3s;
+                 background:radial-gradient(500px circle at var(--mx,50%) var(--my,0%), color-mix(in srgb, var(--c) 16%, transparent), transparent 45%); }
+  .card:hover { transform:translateY(-5px); border-color:color-mix(in srgb, var(--c) 55%, var(--line)); box-shadow:var(--shadow), 0 0 0 1px color-mix(in srgb, var(--c) 25%, transparent); }
+  .card:hover::after { opacity:1; }
+  .card::before { content:attr(data-label); align-self:flex-start; font-size:11px; font-weight:700; letter-spacing:.09em; text-transform:uppercase;
+                  color:var(--c); background:color-mix(in srgb, var(--c) 13%, transparent); border:1px solid color-mix(in srgb, var(--c) 30%, transparent);
+                  padding:3px 10px; border-radius:999px; margin-bottom:12px; }
+  .card[data-tags~="experimentation"] { --c:var(--cyan); }
+  .card[data-tags~="funnel"]          { --c:var(--teal); }
+  .card[data-tags~="ml"]              { --c:var(--amber); }
+  .card[data-tags~="optimisation"]    { --c:var(--pink); }
+  .card[data-tags="bi"]               { --c:var(--blue); }
+  .card[data-tags~="genai"]           { --c:var(--violet); }
+  .card[data-tags~="genai"] { background:linear-gradient(160deg, color-mix(in srgb, var(--violet) 12%, transparent), var(--surface) 55%); }
   .card[hidden] { display:none; }
-  .card h3 { font-size:18px; margin:0 0 6px; line-height:1.3; }
-  .card .result { font-size:15px; color:var(--ink2); margin:0 0 12px; flex:1; }
+  .card h3 { font-size:19px; margin:0 0 8px; line-height:1.3; letter-spacing:-.01em; }
+  .card .result { font-size:15px; color:var(--ink2); margin:0 0 14px; flex:1; }
   .card .result b { color:var(--ink); }
-  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px; }
-  .chip { font-size:12px; background:var(--chip); color:var(--ink2); padding:2px 9px; border-radius:999px; }
-  .card .actions a { font-size:14px; font-weight:600; margin-right:14px; text-decoration:none; }
-  .about p { color:var(--ink2); max-width:700px; }
-  .skills { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:14px; margin-top:20px; }
-  .skills div { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:14px 16px; font-size:14px; color:var(--ink2); }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px; }
+  .chip { font-size:12px; background:color-mix(in srgb, var(--ink) 6%, transparent); color:var(--ink2); padding:3px 10px; border-radius:999px; border:1px solid var(--line); }
+  .card .actions a { font-size:14px; font-weight:650; margin-right:16px; text-decoration:none; color:var(--c); }
+  .card .actions a:hover { text-decoration:underline; text-underline-offset:3px; }
+
+  /* ---------- about / contact ---------- */
+  .about p { color:var(--ink2); max-width:720px; font-size:17px; }
+  .skills { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:14px; margin-top:26px; }
+  .skills div { background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:16px 18px; font-size:14px; color:var(--ink2);
+                backdrop-filter:blur(10px); transition:transform .25s, border-color .25s; }
+  .skills div:hover { transform:translateY(-3px); border-color:color-mix(in srgb, var(--accent) 45%, var(--line)); }
   .skills b { display:block; color:var(--ink); margin-bottom:4px; font-size:15px; }
+  .contact .panel { background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:34px; backdrop-filter:blur(12px); position:relative; overflow:hidden; }
+  .contact .panel::before { content:""; position:absolute; inset:-1px; border-radius:inherit; padding:1px; background:var(--grad);
+                            -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; opacity:.7; pointer-events:none; }
   .contact .btn { margin-right:8px; margin-bottom:8px; }
-  footer { padding:28px 0 40px; color:var(--muted); font-size:13px; border-top:1px solid var(--line); }
-  @media (max-width:560px) { nav .links a:not(.keep) { display:none; } header.hero { padding:48px 0 32px; } }
+  footer { padding:28px 0 44px; color:var(--muted); font-size:13px; border-top:1px solid var(--line); }
+
+  /* ---------- scroll reveal ---------- */
+  .reveal { opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); transition-delay:var(--d,0s); }
+  .reveal.in { opacity:1; transform:none; }
+
+  @media (max-width:560px) { nav .links a:not(.keep) { display:none; } header.hero { padding:60px 0 40px; } section { padding:52px 0; } .contact .panel { padding:24px; } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+    .reveal { opacity:1; transform:none; }
+  }
 </style>
 </head>
 <body>
@@ -73,8 +164,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KHSZX7PT"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
+<div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+<canvas id="bg-net" aria-hidden="true"></canvas>
 <nav><div class="wrap">
-  <a class="brand" href="#top">Karanveer Singh</a>
+  <a class="brand" href="#top"><i>KS</i>Karanveer Singh</a>
   <div class="links">
     <a href="#projects">Projects</a><a href="#about">About</a>
     <a class="keep" href="#contact">Contact</a>
@@ -83,23 +176,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <main id="top">
 <header class="hero"><div class="wrap">
-  <div class="eyebrow">Data analyst · IIT Roorkee</div>
-  <h1>I turn product data into clear answers: where users drop off, why, and what to change.</h1>
-  <p class="lead">A/B testing, funnel and drop-off analysis, retention and forecasting, built in SQL, Python and Power BI,
+  <div class="eyebrow reveal"><span class="dot"></span>Data analyst · LLM apps · IIT Roorkee</div>
+  <h1 class="reveal" style="--d:.08s">I turn product data into <span class="grad">clear answers</span>: where users drop off, why, and what to change.</h1>
+  <p class="lead reveal" style="--d:.16s">A/B testing, funnel and drop-off analysis, retention and forecasting, built in SQL, Python and Power BI,
     plus LLM applications I evaluate as rigorously as an A/B test. Every project ends in a plain-English recommendation.</p>
-  <div class="cta">
+  <div class="cta reveal" style="--d:.24s">
     <a class="btn primary" href="#projects">See projects</a>
     <a class="btn" href="Karanveer_Singh_Resume.pdf" data-track="resume_download" download>Download resume (PDF)</a>
   </div>
-  <div class="stats">
+  <div class="stats reveal" style="--d:.32s">
     <div class="stat"><b>90,189</b><span>users in the A/B test I analysed</span></div>
     <div class="stat"><b>1.25M</b><span>sessions in the funnel root-cause analysis</span></div>
-    <div class="stat"><b>~98K</b><span>orders in the e-commerce retention study</span></div>
-    <div class="stat"><b>15 / 15</b><span>planted causes found by my drop explainer</span></div>
+    <div class="stat"><b>88%</b><span>bye-law answers correct on a run-once test, all cited</span></div>
+    <div class="stat"><b>60→84%</b><span>text-to-SQL accuracy of my Analytics Copilot</span></div>
   </div>
 </div></header>
 
 <section id="projects"><div class="wrap">
+  <p class="kicker">Selected work</p>
   <h2>Projects</h2>
   <p class="sec-sub">Ten projects. Each GitHub repository has the code, tests and a written report.</p>
   <div class="filters" role="group" aria-label="Filter projects">
@@ -113,7 +207,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
   <div class="grid">
 
-    <article class="card" data-tags="genai">
+    <article class="card reveal" data-tags="genai" data-label="GenAI · LLM">
       <h3>Building bye-law compliance agent: cited, hallucination-checked answers</h3>
       <p class="result">Answers questions from India's 270-page Model Building Bye-Laws only from the text, cites the clause, and checks
         every answer for hallucinations: <b>88%</b> correct on a run-once final test, <b>100%</b> grounded, <b>6/6</b> out-of-scope
@@ -124,7 +218,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </article>
 
-    <article class="card" data-tags="genai">
+    <article class="card reveal" data-tags="genai" data-label="GenAI · LLM">
       <h3>Analytics Copilot: a text-to-SQL agent and MCP server</h3>
       <p class="result">Ask a 100K-order e-commerce warehouse a question in plain English; the agent writes and runs read-only SQL.
         Accuracy rose from <b>60% to 84%</b> (75% on a held-out set) and crashed queries from <b>16 to 0</b>. One "improvement" that
@@ -135,7 +229,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </article>
 
-    <article class="card" data-tags="experimentation">
+    <article class="card reveal" data-tags="experimentation" data-label="A/B testing">
       <h3>A/B test readout: should a mobile game move its progress gate?</h3>
       <p class="result">A randomised test on 90K players. The change cut 7-day retention by <b>0.82 pp</b> (p = 0.0016),
         so the call was <b>don't ship</b>. I diagnosed a sample-ratio mismatch and stress-tested the decision.</p>
@@ -146,7 +240,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </article>
 
-    <article class="card" data-tags="funnel">
+    <article class="card reveal" data-tags="funnel" data-label="Funnels">
       <h3>"Orders fell 12% week over week. Why?" Funnel root-cause analysis</h3>
       <p class="result">A metric tree over 1.25M simulated app sessions traced <b>75% of the drop</b> to payment failures on
         one app version (≈ ₹26 lakh GMV a week), and separated out a traffic dip and a weather decoy.</p>
@@ -157,7 +251,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </article>
 
-    <article class="card" data-tags="funnel bi">
+    <article class="card reveal" data-tags="funnel bi" data-label="Retention · BI">
       <h3>E-commerce retention, delivery &amp; customer segmentation</h3>
       <p class="result">~98K orders analysed with SQL cohorts and RFM segmentation. Late deliveries are <b>6.8% of orders but
         33% of 1–2★ reviews</b>. Comes with a live, no-login Power BI dashboard.</p>
@@ -168,7 +262,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </article>
 
-    <article class="card" data-tags="ml">
+    <article class="card reveal" data-tags="ml" data-label="Machine learning">
       <h3>Churn prediction with a cost-based targeting rule</h3>
       <p class="result">Choosing whom to target by expected dollar value instead of a 0.5 cut-off raised campaign savings by
         <b>19.5%</b>. The model is calibrated, and SHAP explains each prediction.</p>
@@ -178,7 +272,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </article>
 
-    <article class="card" data-tags="ml">
+    <article class="card reveal" data-tags="ml" data-label="Machine learning">
       <h3>Weekly demand forecasting: does ML beat a strong seasonal baseline?</h3>
       <p class="result">One global LightGBM model for 2,660 store-departments, scored in a leakage-safe rolling backtest:
         <b>8.6% vs 9.9% error</b> for the best classical baseline (13.6% less), worth ≈ $1.5M less safety stock.</p>
@@ -188,7 +282,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </article>
 
-    <article class="card" data-tags="optimisation">
+    <article class="card reveal" data-tags="optimisation" data-label="Optimisation · Geo">
       <h3>Where should a 10-minute delivery app put its dark stores in Bengaluru?</h3>
       <p class="result">Real road travel times plus exact optimisation (MILP): <b>101 stores</b> cover 90% of demand within a
         7-minute ride, but only <b>65 are profitable</b> at ₹50 per order. The plan holds up across three demand guesses.</p>
@@ -199,7 +293,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </article>
 
-    <article class="card" data-tags="ml">
+    <article class="card reveal" data-tags="ml" data-label="Machine learning">
       <h3>EV charging demand forecasting &amp; dynamic pricing</h3>
       <p class="result">A Random Forest demand forecast plus a utilisation-based tariff that beats fixed pricing on revenue and
         moves charging off-peak. Verified by the Society of Business, IIT Roorkee.</p>
@@ -210,7 +304,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </article>
 
-    <article class="card" data-tags="bi">
+    <article class="card reveal" data-tags="bi" data-label="Dashboard">
       <h3>HR analytics: workforce segmentation &amp; attrition dashboard</h3>
       <p class="result">An interactive Power BI dashboard on 1,470 employees: <b>16.1% attrition</b>, broken down by department,
         age group, gender, education field and job-satisfaction rating, so HR managers can see where people are leaving.</p>
@@ -225,6 +319,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div></section>
 
 <section id="about" class="about"><div class="wrap">
+  <p class="kicker">Background</p>
   <h2>About</h2>
   <p>I'm a third-year student at IIT Roorkee who moved from architecture into data analytics. In design, the useful question is
     how people actually move through a space; in analytics, it's how they move through a product. I like work that ends
@@ -237,13 +332,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </div></section>
 
-<section id="contact" class="contact"><div class="wrap">
+<section id="contact" class="contact"><div class="wrap"><div class="panel reveal">
+  <p class="kicker">Say hello</p>
   <h2>Contact</h2>
   <p class="sec-sub">I'm looking for analytics internships (remote or on-site). The fastest way to reach me is email.</p>
   <a class="btn primary" href="mailto:karanveer_s@ar.iitr.ac.in" data-track="contact_click" data-method="email">Email me</a>
   <a class="btn" href="https://www.linkedin.com/in/karanveer-singh-63602b382/" data-track="contact_click" data-method="linkedin">LinkedIn</a>
   <a class="btn" href="https://github.com/Kayv26" data-track="contact_click" data-method="github">GitHub</a>
-</div></section>
+</div></div></section>
 </main>
 
 <footer><div class="wrap">© Karanveer Singh · This site uses Google Analytics to count visits and clicks.</div></footer>
@@ -259,10 +355,105 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     let shown = 0;
     cards.forEach(c => {
       const show = f === 'all' || c.dataset.tags.split(' ').includes(f);
-      c.hidden = !show; if (show) shown++;
+      c.hidden = !show; if (show) { shown++; c.classList.add('in'); }
     });
     window.dataLayer.push({ event: 'project_filter', filter_name: f, results_shown: shown });
   }));
+
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // Scroll reveal: elements fade up as they enter the viewport; cards in a row are staggered.
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduceMotion.matches) {
+    cards.forEach((c, i) => c.style.setProperty('--d', (i % 3) * 0.08 + 's'));
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(el => io.observe(el));
+  } else {
+    reveals.forEach(el => el.classList.add('in'));
+  }
+
+  // Cursor spotlight on cards.
+  cards.forEach(c => c.addEventListener('pointermove', e => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }));
+
+  // Background: a slowly drifting network of data points, linked when close, gently pulled toward the cursor.
+  (() => {
+    const cv = document.getElementById('bg-net'), ctx = cv.getContext('2d');
+    const dark = matchMedia('(prefers-color-scheme: dark)');
+    let W, H, dpr, pts = [], rgb, hues, raf = null;
+    const mouse = { x: -9999, y: -9999 };
+    const LINK = 140;
+
+    function palette() {
+      const cs = getComputedStyle(document.documentElement);
+      rgb = cs.getPropertyValue('--node').trim();
+      hues = ['--violet', '--cyan', '--amber'].map(v => cs.getPropertyValue(v).trim());
+    }
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = innerWidth; H = innerHeight;
+      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.min(95, Math.round(W * H / 15000));
+      pts = Array.from({ length: n }, (_, i) => ({
+        x: Math.random() * W, y: Math.random() * H,
+        vx: (Math.random() - .5) * .28, vy: (Math.random() - .5) * .28,
+        r: Math.random() * 1.6 + .8, hub: i % 9 === 0, h: i % 3, ph: Math.random() * 6.28
+      }));
+    }
+    function frame(t) {
+      ctx.clearRect(0, 0, W, H);
+      for (const p of pts) {
+        const dx = mouse.x - p.x, dy = mouse.y - p.y, d2 = dx * dx + dy * dy;
+        if (d2 < 200 * 200) { p.vx += dx * 0.000012; p.vy += dy * 0.000012; }
+        p.vx *= .995; p.vy *= .995;
+        const sp = Math.hypot(p.vx, p.vy); if (sp < .08) { p.vx += (Math.random() - .5) * .02; p.vy += (Math.random() - .5) * .02; }
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < -20) p.x = W + 20; if (p.x > W + 20) p.x = -20;
+        if (p.y < -20) p.y = H + 20; if (p.y > H + 20) p.y = -20;
+      }
+      for (let i = 0; i < pts.length; i++) {
+        const a = pts[i];
+        for (let j = i + 1; j < pts.length; j++) {
+          const b = pts[j], dx = a.x - b.x, dy = a.y - b.y, d = Math.hypot(dx, dy);
+          if (d < LINK) {
+            ctx.strokeStyle = `rgba(${rgb},${(1 - d / LINK) * 0.32})`;
+            ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          }
+        }
+        const md = Math.hypot(mouse.x - a.x, mouse.y - a.y);
+        if (md < 180) {
+          ctx.strokeStyle = hues[a.h]; ctx.globalAlpha = (1 - md / 180) * 0.35;
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke(); ctx.globalAlpha = 1;
+        }
+      }
+      for (const p of pts) {
+        if (p.hub) {
+          const pulse = 3 + Math.sin(t / 900 + p.ph) * 1.2;
+          ctx.fillStyle = hues[p.h]; ctx.globalAlpha = .18;
+          ctx.beginPath(); ctx.arc(p.x, p.y, pulse * 3, 0, 6.283); ctx.fill();
+          ctx.globalAlpha = .9; ctx.beginPath(); ctx.arc(p.x, p.y, pulse * .8, 0, 6.283); ctx.fill(); ctx.globalAlpha = 1;
+        } else {
+          ctx.fillStyle = `rgba(${rgb},.75)`; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+        }
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    function start() {
+      cancelAnimationFrame(raf); palette(); resize();
+      if (reduceMotion.matches) { frame(0); cancelAnimationFrame(raf); } else raf = requestAnimationFrame(frame);
+    }
+    addEventListener('resize', () => { clearTimeout(start.t); start.t = setTimeout(start, 150); });
+    addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+    document.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; });
+    dark.addEventListener('change', palette);
+    reduceMotion.addEventListener('change', start);
+    start();
+  })();
 </script>
 </body>
 </html>
