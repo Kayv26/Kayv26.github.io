@@ -100,7 +100,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   /* ---------- sections ---------- */
   section { padding:72px 0; }
-  .kicker { color:var(--accent); font-weight:700; font-size:13px; letter-spacing:.1em; text-transform:uppercase; margin:0 0 8px; }
   h2 { font-size:clamp(26px, 3.4vw, 36px); margin:0 0 8px; letter-spacing:-.025em; font-weight:800; }
   .sec-sub { color:var(--ink2); margin:0 0 26px; }
   .filters { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:26px; }
@@ -110,7 +109,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .filters button[aria-pressed="true"] { background:var(--grad); border-color:transparent; color:#fff; font-weight:650; box-shadow:0 6px 22px var(--glow1); }
 
   /* ---------- project cards ---------- */
-  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:18px; }
+  .grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:20px; }
+  @media (max-width:760px) { .grid { grid-template-columns:1fr; } }
   .card { --c:var(--violet); position:relative; background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:24px 22px 20px;
           display:flex; flex-direction:column; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
           transition:transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s, border-color .3s; overflow:hidden; }
@@ -195,7 +195,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div></header>
 
 <section id="projects"><div class="wrap">
-  <p class="kicker">Selected work</p>
   <h2>Projects</h2>
   <p class="sec-sub">Ten projects. Each GitHub repository has the code, tests and a written report.</p>
   <div class="filters" role="group" aria-label="Filter projects">
@@ -321,21 +320,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div></section>
 
 <section id="about" class="about"><div class="wrap">
-  <p class="kicker">Background</p>
   <h2>About</h2>
-  <p>I'm a third-year student at IIT Roorkee who moved from architecture into data analytics. In design, the useful question is
-    how people actually move through a space; in analytics, it's how they move through a product. I like work that ends
-    in a decision: check the data can be trusted, find the real cause, and explain it plainly to whoever has to act on it.</p>
+  <p>I'm a third-year student at IIT Roorkee working in data analytics and applied AI. I like work that ends in a decision:
+    check the data can be trusted, find the real cause, and explain it plainly to whoever has to act on it.</p>
   <div class="skills">
     <div><b>Analysis</b>A/B testing, funnels &amp; drop-off, cohorts &amp; retention, segmentation, root-cause analysis</div>
     <div><b>Tools</b>SQL, Python (pandas, SciPy, scikit-learn), Excel, Power BI, Tableau</div>
     <div><b>Generative AI</b>RAG, hybrid retrieval, LLM agents, text-to-SQL, MCP servers, and evaluating them on held-out test sets</div>
-    <div><b>Web analytics</b>GA4 and Google Tag Manager on this site: custom events, triggers and variables</div>
   </div>
 </div></section>
 
 <section id="contact" class="contact"><div class="wrap"><div class="panel reveal">
-  <p class="kicker">Say hello</p>
   <h2>Contact</h2>
   <p class="sec-sub">I'm looking for analytics internships (remote or on-site). The fastest way to reach me is email.</p>
   <a class="btn primary" href="mailto:karanveer_s@ar.iitr.ac.in" data-track="contact_click" data-method="email">Email me</a>
@@ -367,7 +362,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   // Scroll reveal: elements fade up as they enter the viewport; cards in a row are staggered.
   const reveals = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && !reduceMotion.matches) {
-    cards.forEach((c, i) => c.style.setProperty('--d', (i % 3) * 0.08 + 's'));
+    cards.forEach((c, i) => c.style.setProperty('--d', (i % 2) * 0.08 + 's'));
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
     }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
