@@ -39,6 +39,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
   * { box-sizing:border-box; }
   html { scroll-behavior:smooth; }
+  .card { scroll-margin-top:84px; }
+  .card:target { border-color:var(--c); box-shadow:0 0 0 2px color-mix(in srgb, var(--c) 45%, transparent), var(--shadow); }
   body { margin:0; background:radial-gradient(1200px 800px at 80% -10%, var(--bg2), var(--bg) 60%) fixed, var(--bg);
          color:var(--ink); font:16px/1.6 "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; overflow-x:hidden; }
   a { color:var(--accent); }
@@ -207,7 +209,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
   <div class="grid">
 
-    <article class="card reveal" data-tags="genai" data-label="GenAI · LLM">
+    <article id="bylaw-compliance-agent" class="card reveal" data-tags="genai" data-label="GenAI · LLM">
       <h3>Building bye-law compliance agent: cited, hallucination-checked answers</h3>
       <p class="result">Answers questions from India's 270-page Model Building Bye-Laws only from the text, cites the clause, and checks
         every answer for hallucinations: <b>88%</b> correct on a run-once final test, <b>100%</b> grounded, <b>6/6</b> out-of-scope
@@ -218,7 +220,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </article>
 
-    <article class="card reveal" data-tags="genai" data-label="GenAI · LLM">
+    <article id="analytics-copilot" class="card reveal" data-tags="genai" data-label="GenAI · LLM">
       <h3>Analytics Copilot: a text-to-SQL agent and MCP server</h3>
       <p class="result">Ask a 100K-order e-commerce warehouse a question in plain English; the agent writes and runs read-only SQL.
         Accuracy rose from <b>60% to 84%</b> (75% on a held-out set) and crashed queries from <b>16 to 0</b>. One "improvement" that
@@ -229,7 +231,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </article>
 
-    <article class="card reveal" data-tags="experimentation" data-label="A/B testing">
+    <article id="cookie-cats-ab-test" class="card reveal" data-tags="experimentation" data-label="A/B testing">
       <h3>A/B test readout: should a mobile game move its progress gate?</h3>
       <p class="result">A randomised test on 90K players. The change cut 7-day retention by <b>0.82 pp</b> (p = 0.0016),
         so the call was <b>don't ship</b>. I diagnosed a sample-ratio mismatch and stress-tested the decision.</p>
@@ -240,7 +242,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </article>
 
-    <article class="card reveal" data-tags="funnel" data-label="Funnels">
+    <article id="metric-drop-rca" class="card reveal" data-tags="funnel" data-label="Funnels">
       <h3>"Orders fell 12% week over week. Why?" Funnel root-cause analysis</h3>
       <p class="result">A metric tree over 1.25M simulated app sessions traced <b>75% of the drop</b> to payment failures on
         one app version (≈ ₹26 lakh GMV a week), and separated out a traffic dip and a weather decoy.</p>
@@ -251,7 +253,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </article>
 
-    <article class="card reveal" data-tags="funnel bi" data-label="Retention · BI">
+    <article id="olist-analytics" class="card reveal" data-tags="funnel bi" data-label="Retention · BI">
       <h3>E-commerce retention, delivery &amp; customer segmentation</h3>
       <p class="result">~98K orders analysed with SQL cohorts and RFM segmentation. Late deliveries are <b>6.8% of orders but
         33% of 1–2★ reviews</b>. Comes with a live, no-login Power BI dashboard.</p>
@@ -262,7 +264,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </article>
 
-    <article class="card reveal" data-tags="ml" data-label="Machine learning">
+    <article id="churn-cost-model" class="card reveal" data-tags="ml" data-label="Machine learning">
       <h3>Churn prediction with a cost-based targeting rule</h3>
       <p class="result">Choosing whom to target by expected dollar value instead of a 0.5 cut-off raised campaign savings by
         <b>19.5%</b>. The model is calibrated, and SHAP explains each prediction.</p>
@@ -272,7 +274,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </article>
 
-    <article class="card reveal" data-tags="ml" data-label="Machine learning">
+    <article id="demand-forecasting" class="card reveal" data-tags="ml" data-label="Machine learning">
       <h3>Weekly demand forecasting: does ML beat a strong seasonal baseline?</h3>
       <p class="result">One global LightGBM model for 2,660 store-departments, scored in a leakage-safe rolling backtest:
         <b>8.6% vs 9.9% error</b> for the best classical baseline (13.6% less), worth ≈ $1.5M less safety stock.</p>
@@ -282,7 +284,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </article>
 
-    <article class="card reveal" data-tags="optimisation" data-label="Optimisation · Geo">
+    <article id="darkstore-network" class="card reveal" data-tags="optimisation" data-label="Optimisation · Geo">
       <h3>Where should a 10-minute delivery app put its dark stores in Bengaluru?</h3>
       <p class="result">Real road travel times plus exact optimisation (MILP): <b>101 stores</b> cover 90% of demand within a
         7-minute ride, but only <b>65 are profitable</b> at ₹50 per order. The plan holds up across three demand guesses.</p>
@@ -293,7 +295,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </article>
 
-    <article class="card reveal" data-tags="ml" data-label="Machine learning">
+    <article id="ev-pricing" class="card reveal" data-tags="ml" data-label="Machine learning">
       <h3>EV charging demand forecasting &amp; dynamic pricing</h3>
       <p class="result">A Random Forest demand forecast plus a utilisation-based tariff that beats fixed pricing on revenue and
         moves charging off-peak. Verified by the Society of Business, IIT Roorkee.</p>
@@ -304,7 +306,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </article>
 
-    <article class="card reveal" data-tags="bi" data-label="Dashboard">
+    <article id="hr-analytics" class="card reveal" data-tags="bi" data-label="Dashboard">
       <h3>HR analytics: workforce segmentation &amp; attrition dashboard</h3>
       <p class="result">An interactive Power BI dashboard on 1,470 employees: <b>16.1% attrition</b>, broken down by department,
         age group, gender, education field and job-satisfaction rating, so HR managers can see where people are leaving.</p>
