@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Karanveer Singh · Data Analyst</title>
-<meta name="description" content="Data analyst at IIT Roorkee: A/B testing, funnel and drop-off analysis, retention, SQL, Python and Power BI projects.">
+<meta name="description" content="Data analyst at IIT Roorkee: LLM apps (RAG, text-to-SQL agents, MCP), A/B testing, funnel analysis, retention, SQL, Python and Power BI projects.">
 <meta property="og:title" content="Karanveer Singh · Data Analyst">
-<meta property="og:description" content="A/B testing, funnel analysis, retention and forecasting projects with code and write-ups.">
+<meta property="og:description" content="LLM apps, A/B testing, funnel analysis, retention and forecasting projects with code and write-ups.">
 <meta property="og:type" content="website">
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -85,8 +85,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <header class="hero"><div class="wrap">
   <div class="eyebrow">Data analyst · IIT Roorkee</div>
   <h1>I turn product data into clear answers: where users drop off, why, and what to change.</h1>
-  <p class="lead">A/B testing, funnel and drop-off analysis, retention and forecasting, built in SQL, Python and Power BI.
-    Every project ends in a plain-English recommendation.</p>
+  <p class="lead">A/B testing, funnel and drop-off analysis, retention and forecasting, built in SQL, Python and Power BI,
+    plus LLM applications I evaluate as rigorously as an A/B test. Every project ends in a plain-English recommendation.</p>
   <div class="cta">
     <a class="btn primary" href="#projects">See projects</a>
     <a class="btn" href="Karanveer_Singh_Resume.pdf" data-track="resume_download" download>Download resume (PDF)</a>
@@ -101,9 +101,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section id="projects"><div class="wrap">
   <h2>Projects</h2>
-  <p class="sec-sub">Eight projects. Each GitHub repository has the code, tests and a written report.</p>
+  <p class="sec-sub">Ten projects. Each GitHub repository has the code, tests and a written report.</p>
   <div class="filters" role="group" aria-label="Filter projects">
     <button type="button" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" data-filter="genai" aria-pressed="false">GenAI &amp; LLMs</button>
     <button type="button" data-filter="experimentation" aria-pressed="false">A/B testing</button>
     <button type="button" data-filter="funnel" aria-pressed="false">Funnels &amp; retention</button>
     <button type="button" data-filter="ml" aria-pressed="false">Machine learning</button>
@@ -111,6 +112,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <button type="button" data-filter="bi" aria-pressed="false">Dashboards</button>
   </div>
   <div class="grid">
+
+    <article class="card" data-tags="genai">
+      <h3>Building bye-law compliance agent: cited, hallucination-checked answers</h3>
+      <p class="result">Answers questions from India's 270-page Model Building Bye-Laws only from the text, cites the clause, and checks
+        every answer for hallucinations: <b>88%</b> correct on a run-once final test, <b>100%</b> grounded, <b>6/6</b> out-of-scope
+        questions declined. A design checker tests plain-English project descriptions against the bye-law tables.</p>
+      <div class="chips"><span class="chip">RAG</span><span class="chip">Hybrid retrieval</span><span class="chip">MCP</span><span class="chip">Ollama</span><span class="chip">LLM evals</span></div>
+      <div class="actions">
+        <a href="https://github.com/Kayv26/bylaw-compliance-agent" data-track="project_click" data-project="bylaw-compliance-agent" data-link-type="github">Code &amp; report →</a>
+      </div>
+    </article>
+
+    <article class="card" data-tags="genai">
+      <h3>Analytics Copilot: a text-to-SQL agent and MCP server</h3>
+      <p class="result">Ask a 100K-order e-commerce warehouse a question in plain English; the agent writes and runs read-only SQL.
+        Accuracy rose from <b>60% to 84%</b> (75% on a held-out set) and crashed queries from <b>16 to 0</b>. One "improvement" that
+        didn't generalise is reported as a negative result.</p>
+      <div class="chips"><span class="chip">LLM agents</span><span class="chip">Text-to-SQL</span><span class="chip">DuckDB</span><span class="chip">MCP</span><span class="chip">LLM evals</span></div>
+      <div class="actions">
+        <a href="https://github.com/Kayv26/analytics-copilot" data-track="project_click" data-project="analytics-copilot" data-link-type="github">Code &amp; report →</a>
+      </div>
+    </article>
 
     <article class="card" data-tags="experimentation">
       <h3>A/B test readout: should a mobile game move its progress gate?</h3>
@@ -209,6 +232,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="skills">
     <div><b>Analysis</b>A/B testing, funnels &amp; drop-off, cohorts &amp; retention, segmentation, root-cause analysis</div>
     <div><b>Tools</b>SQL, Python (pandas, SciPy, scikit-learn), Excel, Power BI, Tableau</div>
+    <div><b>Generative AI</b>RAG, hybrid retrieval, LLM agents, text-to-SQL, MCP servers, and evaluating them on held-out test sets</div>
     <div><b>Web analytics</b>GA4 and Google Tag Manager on this site: custom events, triggers and variables</div>
   </div>
 </div></section>
