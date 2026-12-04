@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#070914">
 <title>Karanveer Singh · Data Analyst</title>
 <meta name="description" content="Data analyst at IIT Roorkee: LLM apps (RAG, text-to-SQL agents, MCP), A/B testing, funnel analysis, retention, SQL, Python and Power BI projects.">
 <meta property="og:title" content="Karanveer Singh · Data Analyst">
@@ -16,7 +18,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-KHSZX7PT');</script>
 <!-- End Google Tag Manager -->
 <style>
-  /* Aurora theme: deep night background, violet -> cyan -> amber accents. Light mode is its own palette, not an inversion. */
+  /* Aurora theme: deep night background, violet -> cyan -> amber accents. Always dark, whatever the visitor's system setting. */
   :root {
     --bg:#070914; --bg2:#0d1124; --surface:rgba(255,255,255,.045); --surface-solid:#11152b; --ink:#eef0fb; --ink2:#b4b9d6;
     --muted:#7d84a8; --line:rgba(255,255,255,.09);
@@ -25,17 +27,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     --glow1:rgba(139,92,246,.40); --glow2:rgba(34,211,238,.26); --glow3:rgba(251,191,36,.16);
     --node:180,190,255; --shadow:0 10px 40px rgba(0,0,0,.35);
     color-scheme: dark;
-  }
-  @media (prefers-color-scheme: light) {
-    :root {
-      --bg:#f6f5ff; --bg2:#eef3ff; --surface:rgba(255,255,255,.72); --surface-solid:#ffffff; --ink:#12142b; --ink2:#454a6b;
-      --muted:#6b7093; --line:rgba(30,30,80,.10);
-      --violet:#7c3aed; --cyan:#0891b2; --amber:#d97706; --pink:#db2777; --teal:#0d9488; --blue:#2563eb;
-      --accent:#6d28d9; --grad:linear-gradient(120deg,#7c3aed 0%,#0891b2 55%,#d97706 100%);
-      --glow1:rgba(124,58,237,.18); --glow2:rgba(8,145,178,.14); --glow3:rgba(217,119,6,.10);
-      --node:90,80,180; --shadow:0 10px 30px rgba(40,30,120,.10);
-      color-scheme: light;
-    }
   }
   * { box-sizing:border-box; }
   html { scroll-behavior:smooth; }
@@ -53,7 +44,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .aurora span:nth-child(1) { background:radial-gradient(circle, var(--glow1), transparent 65%); top:5%;  left:0%;  animation:drift1 26s ease-in-out infinite alternate; }
   .aurora span:nth-child(2) { background:radial-gradient(circle, var(--glow2), transparent 65%); top:30%; right:0%; animation:drift2 32s ease-in-out infinite alternate; }
   .aurora span:nth-child(3) { background:radial-gradient(circle, var(--glow3), transparent 65%); bottom:0%; left:30%; animation:drift3 38s ease-in-out infinite alternate; }
-  @media (prefers-color-scheme: light) { .aurora span { mix-blend-mode:multiply; } }
   @keyframes drift1 { to { transform:translate(18vmax, 12vmax) scale(1.15); } }
   @keyframes drift2 { to { transform:translate(-20vmax, -8vmax) scale(.9); } }
   @keyframes drift3 { to { transform:translate(-10vmax, -18vmax) scale(1.2); } }
@@ -381,7 +371,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   // Background: a slowly drifting network of data points, linked when close, gently pulled toward the cursor.
   (() => {
     const cv = document.getElementById('bg-net'), ctx = cv.getContext('2d');
-    const dark = matchMedia('(prefers-color-scheme: dark)');
     let W, H, dpr, pts = [], rgb, hues, raf = null;
     const mouse = { x: -9999, y: -9999 };
     const LINK = 140;
@@ -447,7 +436,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     addEventListener('resize', () => { clearTimeout(start.t); start.t = setTimeout(start, 150); });
     addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
     document.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; });
-    dark.addEventListener('change', palette);
     reduceMotion.addEventListener('change', start);
     start();
   })();
