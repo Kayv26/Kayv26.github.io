@@ -153,10 +153,49 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .viz .actual { fill:none; stroke:#d4d8ea; stroke-width:2; stroke-linejoin:round; stroke-dasharray:1; stroke-dashoffset:1; }
   .viz .forecast { fill:none; stroke:var(--a2); stroke-width:2.5; stroke-linejoin:round; stroke-dasharray:1; stroke-dashoffset:1; filter:drop-shadow(0 0 4px var(--glow2)); }
   .viz .tip { fill:var(--a2); opacity:0; }
-  .viz-wrap.in .viz .actual { animation:draw 1.8s .5s cubic-bezier(.4,0,.2,1) forwards; }
-  .viz-wrap.in .viz .band { animation:fade .8s 2.1s ease forwards; }
-  .viz-wrap.in .viz .forecast { animation:draw 1s 2.2s cubic-bezier(.4,0,.2,1) forwards; }
-  .viz-wrap.in .viz .tip { animation:fade .3s 3.1s forwards, ping 2.4s 3.4s ease-out infinite; }
+  .slide.play .actual { animation:draw 1.6s .2s cubic-bezier(.4,0,.2,1) forwards; }
+  .slide.play .band { animation:fade .7s 1.6s ease forwards; }
+  .slide.play .forecast { animation:draw .9s 1.7s cubic-bezier(.4,0,.2,1) forwards; }
+  .slide.play .tip { animation:fade .3s 2.5s forwards, ping 2.4s 2.8s ease-out infinite; }
+
+  /* ---------- results slider ---------- */
+  .slides { display:grid; }
+  .slide { grid-area:1/1; margin:0; opacity:0; visibility:hidden; transform:translateX(24px); transition:opacity .45s ease, transform .45s ease, visibility 0s .45s; display:flex; flex-direction:column; }
+  .slide.active { opacity:1; visibility:visible; transform:none; transition:opacity .45s ease, transform .45s ease; }
+  .slide.leave { transform:translateX(-24px); }
+  .slide .body { flex:1; display:flex; flex-direction:column; justify-content:center; min-height:190px; }
+  .slide .proj { font-size:12.5px; font-weight:600; color:var(--accent); text-decoration:none; margin:10px 4px 0; align-self:flex-start; }
+  .slide .proj:hover { text-decoration:underline; }
+  .rows { display:flex; flex-direction:column; gap:12px; padding:4px 4px 0; }
+  .row { display:grid; grid-template-columns:118px 1fr 52px; gap:10px; align-items:center; font-size:12.5px; color:var(--ink2); }
+  .row .lbl { line-height:1.3; }
+  .row .val { color:var(--ink); font-weight:700; text-align:right; font-variant-numeric:tabular-nums; }
+  .track { position:relative; height:12px; border-radius:6px; background:color-mix(in srgb, var(--ink) 7%, transparent); overflow:hidden; }
+  .fill { position:absolute; left:0; top:0; bottom:0; width:var(--w); border-radius:6px; background:var(--grad); transform:scaleX(0); transform-origin:left; }
+  .fill.soft { background:color-mix(in srgb, var(--ink) 38%, transparent); }
+  .fill.hot { background:linear-gradient(90deg, var(--a1), var(--a2)); }
+  .pair .track { height:9px; } .pair .track + .track { margin-top:4px; }
+  .slide.play .fill { animation:grow .9s cubic-bezier(.2,.7,.2,1) forwards; animation-delay:calc(var(--i,0) * .12s + .15s); }
+  @keyframes grow { to { transform:scaleX(1); } }
+  .note { font-size:12px; color:var(--muted); margin:12px 4px 0; line-height:1.45; }
+  .split { display:flex; height:34px; border-radius:10px; overflow:hidden; margin:6px 4px 0; gap:2px; }
+  .split div { display:flex; align-items:center; padding:0 10px; font-size:12.5px; font-weight:700; color:#fff; white-space:nowrap; transform:scaleX(0); transform-origin:left; }
+  .split .s1 { flex:75; background:linear-gradient(90deg, var(--a1), var(--a2)); }
+  .split .s2 { flex:25; background:color-mix(in srgb, var(--ink) 30%, transparent); }
+  .slide.play .split div { animation:grow .8s cubic-bezier(.2,.7,.2,1) forwards; } .slide.play .split .s2 { animation-delay:.5s; }
+  .keys { display:flex; flex-direction:column; gap:6px; margin:12px 4px 0; font-size:12.5px; color:var(--ink2); }
+  .keys span { display:flex; gap:8px; align-items:center; } .keys i { width:10px; height:10px; border-radius:3px; flex:none; }
+  .slider-nav { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:14px; padding:12px 4px 0; border-top:1px solid var(--line); }
+  .dots { display:flex; gap:7px; }
+  .dots button { width:8px; height:8px; padding:0; border:0; border-radius:99px; background:color-mix(in srgb, var(--ink) 25%, transparent); cursor:pointer; transition:width .3s, background .3s; }
+  .dots button[aria-current="true"] { width:24px; background:var(--grad); }
+  .arrows { display:flex; gap:6px; }
+  .arrows button { width:30px; height:30px; border-radius:9px; border:1px solid var(--line); background:var(--surface); color:var(--ink2); cursor:pointer; font-size:15px; line-height:1; display:grid; place-items:center; }
+  .arrows button:hover { color:var(--ink); border-color:color-mix(in srgb, var(--accent) 55%, var(--line)); }
+  .timer { height:2px; background:color-mix(in srgb, var(--ink) 8%, transparent); border-radius:2px; overflow:hidden; margin:0 4px; flex:1; }
+  .timer i { display:block; height:100%; width:100%; background:var(--grad); transform-origin:left; transform:scaleX(0); }
+  .timer i.run { animation:grow var(--dur,6s) linear forwards; }
+  .viz.paused .timer i { animation-play-state:paused; }
   @keyframes draw { to { stroke-dashoffset:0; } }
   @keyframes fade { to { opacity:1; } }
   @keyframes ping { 0% { r:4; opacity:1; } 60% { r:9; opacity:.3; } 100% { r:4; opacity:1; } }
@@ -275,6 +314,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     *, *::before, *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
     .js .reveal { opacity:1; }
     .viz .actual, .viz .forecast { stroke-dashoffset:0; } .viz .band, .viz .tip { opacity:1; }
+    .fill, .split div { transform:none; } .slide { transition:none; }
     .role .rot::after { display:none; }
   }
 </style>
@@ -328,19 +368,87 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </div>
   <div class="viz-wrap reveal" style="--d:.35s">
-    <figure class="viz" aria-label="Illustration from the demand forecasting project: actual weekly demand and the model's forecast on held-out weeks">
-      <figcaption><span>Weekly demand · forecast on unseen weeks</span><b>8.6% error</b></figcaption>
-      <svg viewBox="0 0 440 190" aria-hidden="true">
-        <g class="gridlines"><path d="M20 40H420M20 80H420M20 120H420M20 160H420"/></g>
-        <rect class="holdout" x="282.1" y="20" width="137.9" height="155" rx="4"/>
-        <text class="hl" x="290" y="34">held-out</text>
-        <path class="band" d="M282.1,100.0 L295.9,92.2 L309.7,80.2 L323.4,73.9 L337.2,66.7 L351.0,40.7 L364.8,70.2 L378.6,67.7 L392.4,73.7 L406.2,77.3 L420.0,83.1 L420.0,124.5 L406.2,116.7 L392.4,111.1 L378.6,103.0 L364.8,103.5 L351.0,71.9 L337.2,95.9 L323.4,101.0 L309.7,105.2 L295.9,115.2 L282.1,121.0Z"/>
-        <path class="actual" pathLength="1" d="M20.0,145.3 L33.8,130.4 L47.6,124.2 L61.4,126.1 L75.2,121.9 L89.0,119.3 L102.8,113.5 L116.6,121.8 L130.3,117.4 L144.1,124.1 L157.9,123.1 L171.7,97.6 L185.5,114.7 L199.3,147.2 L213.1,149.4 L226.9,138.6 L240.7,135.1 L254.5,136.7 L268.3,117.1 L282.1,114.5 L295.9,103.0 L309.7,89.0 L323.4,92.6 L337.2,83.7 L351.0,50.6 L364.8,75.3 L378.6,88.8 L392.4,98.5 L406.2,106.5 L420.0,99.6"/>
-        <path class="forecast" pathLength="1" d="M282.1,110.5 L295.9,103.7 L309.7,92.7 L323.4,87.5 L337.2,81.3 L351.0,56.3 L364.8,86.9 L378.6,85.3 L392.4,92.4 L406.2,97.0 L420.0,103.8"/>
-        <circle class="tip" cx="420" cy="103.8" r="4"/>
-      </svg>
-      <div class="legend"><span><i class="la"></i>Actual</span><span><i class="lf"></i>LightGBM forecast</span><span><i class="lb"></i>Uncertainty band</span></div>
-    </figure>
+    <div class="viz" role="region" aria-roledescription="carousel" aria-label="Results from my projects">
+      <div class="slides">
+        <figure class="slide active" aria-label="Demand forecasting: forecast vs actual on held-out weeks">
+          <figcaption><span>Demand forecasting · unseen weeks</span><b>8.6% error</b></figcaption>
+          <div class="body">
+          <svg viewBox="0 0 440 190" aria-hidden="true">
+            <g class="gridlines"><path d="M20 40H420M20 80H420M20 120H420M20 160H420"/></g>
+            <rect class="holdout" x="282.1" y="20" width="137.9" height="155" rx="4"/>
+            <text class="hl" x="290" y="34">held-out</text>
+            <path class="band" d="M282.1,100.0 L295.9,92.2 L309.7,80.2 L323.4,73.9 L337.2,66.7 L351.0,40.7 L364.8,70.2 L378.6,67.7 L392.4,73.7 L406.2,77.3 L420.0,83.1 L420.0,124.5 L406.2,116.7 L392.4,111.1 L378.6,103.0 L364.8,103.5 L351.0,71.9 L337.2,95.9 L323.4,101.0 L309.7,105.2 L295.9,115.2 L282.1,121.0Z"/>
+            <path class="actual" pathLength="1" d="M20.0,145.3 L33.8,130.4 L47.6,124.2 L61.4,126.1 L75.2,121.9 L89.0,119.3 L102.8,113.5 L116.6,121.8 L130.3,117.4 L144.1,124.1 L157.9,123.1 L171.7,97.6 L185.5,114.7 L199.3,147.2 L213.1,149.4 L226.9,138.6 L240.7,135.1 L254.5,136.7 L268.3,117.1 L282.1,114.5 L295.9,103.0 L309.7,89.0 L323.4,92.6 L337.2,83.7 L351.0,50.6 L364.8,75.3 L378.6,88.8 L392.4,98.5 L406.2,106.5 L420.0,99.6"/>
+            <path class="forecast" pathLength="1" d="M282.1,110.5 L295.9,103.7 L309.7,92.7 L323.4,87.5 L337.2,81.3 L351.0,56.3 L364.8,86.9 L378.6,85.3 L392.4,92.4 L406.2,97.0 L420.0,103.8"/>
+            <circle class="tip" cx="420" cy="103.8" r="4"/>
+          </svg>
+          </div>
+          <div class="legend"><span><i class="la"></i>Actual</span><span><i class="lf"></i>LightGBM forecast</span><span><i class="lb"></i>Uncertainty band</span></div>
+          <a class="proj" href="#demand-forecasting">See the project →</a>
+        </figure>
+
+        <figure class="slide" aria-label="Analytics Copilot: execution accuracy by pipeline stage">
+          <figcaption><span>Text-to-SQL agent · accuracy by stage</span><b>60% → 84%</b></figcaption>
+          <div class="body"><div class="rows">
+            <div class="row pair"><span class="lbl">Schema only</span><div><div class="track"><div class="fill" style="--w:60%;--i:0"></div></div><div class="track"><div class="fill soft" style="--w:62.5%;--i:0"></div></div></div><span class="val">60%</span></div>
+            <div class="row pair"><span class="lbl">+ Semantic layer</span><div><div class="track"><div class="fill" style="--w:68.8%;--i:1"></div></div><div class="track"><div class="fill soft" style="--w:62.5%;--i:1"></div></div></div><span class="val">69%</span></div>
+            <div class="row pair"><span class="lbl">+ Few-shot examples</span><div><div class="track"><div class="fill" style="--w:80%;--i:2"></div></div><div class="track"><div class="fill soft" style="--w:75%;--i:2"></div></div></div><span class="val">80%</span></div>
+            <div class="row pair"><span class="lbl">+ Self-repair</span><div><div class="track"><div class="fill" style="--w:83.8%;--i:3"></div></div><div class="track"><div class="fill soft" style="--w:75%;--i:3"></div></div></div><span class="val">84%</span></div>
+          </div></div>
+          <div class="legend"><span><i class="lf" style="background:var(--a1)"></i>Dev set (80 questions, value shown)</span><span><i class="la" style="opacity:.6"></i>Held-out (24)</span></div>
+          <a class="proj" href="#analytics-copilot">See the project →</a>
+        </figure>
+
+        <figure class="slide" aria-label="Bye-law compliance agent: final test results">
+          <figcaption><span>Bye-law RAG agent · run-once final test</span><b>88% correct</b></figcaption>
+          <div class="body"><div class="rows">
+            <div class="row"><span class="lbl">Answers correct</span><div class="track"><div class="fill" style="--w:88%;--i:0"></div></div><span class="val">22/25</span></div>
+            <div class="row"><span class="lbl">Grounded in the cited clause</span><div class="track"><div class="fill" style="--w:100%;--i:1"></div></div><span class="val">25/25</span></div>
+            <div class="row"><span class="lbl">Out-of-scope declined</span><div class="track"><div class="fill" style="--w:100%;--i:2"></div></div><span class="val">6/6</span></div>
+          </div>
+          <p class="note">Checked by plain code, not another LLM: every cited clause must have been retrieved, and every number must appear in it.</p></div>
+          <a class="proj" href="#bylaw-compliance-agent">See the project →</a>
+        </figure>
+
+        <figure class="slide" aria-label="Metric drop root-cause analysis: what explains the 12% order drop">
+          <figcaption><span>"Orders fell 12%. Why?" · 1.25M sessions</span><b>Root cause found</b></figcaption>
+          <div class="body">
+            <div class="split"><div class="s1">75%</div><div class="s2">25%</div></div>
+            <div class="keys">
+              <span><i style="background:linear-gradient(90deg,var(--a1),var(--a2))"></i>UPI payments failing on Android 5.2.0 (≈ ₹26 lakh GMV a week)</span>
+              <span><i style="background:color-mix(in srgb, var(--ink) 30%, transparent)"></i>Expected traffic dip after a paid campaign ended</span>
+            </div>
+            <p class="note">A decoy (rain in Pune) was real but tiny, about 250 orders. The explainer found planted causes in 15 of 15 test runs.</p>
+          </div>
+          <a class="proj" href="#metric-drop-rca">See the project →</a>
+        </figure>
+
+        <figure class="slide" aria-label="A/B test: 7-day retention by arm">
+          <figcaption><span>A/B test · 90K players · 7-day retention</span><b>Verdict: don't ship</b></figcaption>
+          <div class="body"><div class="rows">
+            <div class="row"><span class="lbl">Gate at level 30 (control)</span><div class="track"><div class="fill soft" style="--w:95.1%;--i:0"></div></div><span class="val">19.02%</span></div>
+            <div class="row"><span class="lbl">Gate at level 40 (test)</span><div class="track"><div class="fill hot" style="--w:91%;--i:1"></div></div><span class="val">18.20%</span></div>
+          </div>
+          <p class="note">−0.82 pp (95% CI −1.33 to −0.31, p = 0.0016): about 820 fewer day-7 players per 100K installs. Axis starts at 0 and ends at 20%.</p></div>
+          <a class="proj" href="#cookie-cats-ab-test">See the project →</a>
+        </figure>
+
+        <figure class="slide" aria-label="E-commerce analysis: late deliveries versus bad reviews">
+          <figcaption><span>E-commerce · ~98K orders</span><b>Late = 5× the damage</b></figcaption>
+          <div class="body"><div class="rows">
+            <div class="row"><span class="lbl">Share of orders delivered late</span><div class="track"><div class="fill soft" style="--w:6.8%;--i:0"></div></div><span class="val">6.8%</span></div>
+            <div class="row"><span class="lbl">Share of 1–2★ reviews from late orders</span><div class="track"><div class="fill hot" style="--w:33%;--i:1"></div></div><span class="val">33%</span></div>
+          </div>
+          <p class="note">97% of customers never reorder, so fixing delivery is the cheapest retention lever.</p></div>
+          <a class="proj" href="#olist-analytics">See the project →</a>
+        </figure>
+      </div>
+      <div class="slider-nav">
+        <div class="dots" role="tablist" aria-label="Choose a result"></div>
+        <div class="timer" aria-hidden="true"><i></i></div>
+        <div class="arrows"><button type="button" class="prev" aria-label="Previous result">‹</button><button type="button" class="next" aria-label="Next result">›</button></div>
+      </div>
+    </div>
   </div>
   </div>
   <div class="stats reveal">
@@ -626,6 +734,45 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     }), { rootMargin: '-45% 0px -50% 0px' });
     navLinks.forEach(a => { const s = document.querySelector(a.getAttribute('href')); if (s) so.observe(s); });
   }
+
+  /* ---------- results slider in the hero ---------- */
+  (() => {
+    const viz = document.querySelector('.viz'), slides = [...viz.querySelectorAll('.slide')];
+    const dotsEl = viz.querySelector('.dots'), timer = viz.querySelector('.timer i');
+    const DUR = 6500; let cur = 0, t = null, paused = false, started = false;
+    const dots = slides.map((sl, k) => { const b = document.createElement('button'); b.type = 'button';
+      b.setAttribute('aria-label', 'Result ' + (k + 1) + ': ' + sl.getAttribute('aria-label')); b.addEventListener('click', () => go(k, true)); dotsEl.appendChild(b); return b; });
+    function play(sl) { sl.classList.remove('play'); void sl.offsetWidth; sl.classList.add('play'); }
+    function restartTimer() { timer.classList.remove('run'); void timer.offsetWidth; if (!reduce) { timer.style.setProperty('--dur', DUR + 'ms'); timer.classList.add('run'); } }
+    function schedule() { clearTimeout(t); if (reduce || paused) return; t = setTimeout(() => go(cur + 1), DUR); }
+    function go(k, user) {
+      k = (k + slides.length) % slides.length;
+      if (k !== cur) { slides[cur].classList.add('leave'); slides[cur].classList.remove('active');
+        const old = slides[cur]; setTimeout(() => old.classList.remove('leave', 'play'), 450); }
+      cur = k; slides[k].classList.add('active'); play(slides[k]);
+      dots.forEach((d, i) => d.setAttribute('aria-current', String(i === k)));
+      slides.forEach((sl, i) => sl.setAttribute('aria-hidden', String(i !== k)));
+      restartTimer(); schedule();
+      if (user) window.dataLayer.push({ event: 'result_slide', slide_index: k + 1 });
+    }
+    viz.querySelector('.prev').addEventListener('click', () => go(cur - 1, true));
+    viz.querySelector('.next').addEventListener('click', () => go(cur + 1, true));
+    const pause = on => { paused = on; viz.classList.toggle('paused', on); if (on) clearTimeout(t);
+      else { const left = DUR * (1 - (timer.getBoundingClientRect().width / timer.parentElement.getBoundingClientRect().width || 0)); clearTimeout(t); t = setTimeout(() => go(cur + 1), Math.max(800, left)); } };
+    viz.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') pause(true); });
+    viz.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') pause(false); });
+    viz.addEventListener('focusin', () => pause(true)); viz.addEventListener('focusout', () => pause(false));
+    viz.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(cur + 1, true); if (e.key === 'ArrowLeft') go(cur - 1, true); });
+    let sx = null;  // swipe on touch screens
+    viz.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+    viz.addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx;
+      if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1), true); sx = null; });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(t); else schedule(); });
+    // Start when the slider first scrolls into view.
+    const startOnce = () => { if (!started) { started = true; go(0); } };
+    if ('IntersectionObserver' in window) { const o = new IntersectionObserver(es => { if (es[0].isIntersecting) { startOnce(); o.disconnect(); } }, { threshold: .3 }); o.observe(viz); }
+    else startOnce();
+  })();
 
   /* ---------- cursor effects (mouse / trackpad only) ---------- */
   if (finePointer && !reduce) {
